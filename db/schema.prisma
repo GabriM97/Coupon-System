@@ -1,0 +1,63 @@
+// docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  User
+  Admin
+}
+
+enum Status {
+  Available
+  NotAvailable
+}
+
+model Campaign {
+  id               Int       @id @default(autoincrement())
+  name             String
+  description      String?
+  status           Status    @default(Available)
+  startTimestamp   DateTime
+  endTimestamp     DateTime
+  maxRedemptions   Int?
+  redemptionsCount Int       @default(0)
+  coupons          Coupon[]
+}
+
+model Coupon {
+  id               Int          @id @default(autoincrement())
+  code             String       @unique
+  status           Status       @default(Available)
+  expirationTimestamp DateTime?
+  maxRedemptions   Int?
+  redemptionsCount Int          @default(0)
+  campaign         Campaign     @relation(fields: [campaignId], references: [id])
+  campaignId       Int
+  redemptions      Redemption[]
+}
+
+model User {
+  id          Int          @id @default(autoincrement())
+  email       String       @unique
+  role        Role         @default(User)
+  redemptions Redemption[]
+}
+
+model Redemption {
+  id         Int      @id @default(autoincrement())
+  user       User     @relation(fields: [userId], references: [id])
+  userId     Int
+  coupon     Coupon   @relation(fields: [couponId], references: [id])
+  couponId   Int
+  redeemedAt DateTime @default(now())
+
+  @@unique([userId, couponId])
+}

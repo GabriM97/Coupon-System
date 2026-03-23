@@ -1,0 +1,112 @@
+{
+	"info": {
+		"_postman_id": "a35773b7-736d-4a1c-a4b6-dfa05ba32491",
+		"name": "App",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47150136"
+	},
+	"item": [
+		{
+			"name": "Get All Coupons",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-user-id",
+						"value": "1",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{url}}:{{port}}/api/coupons?page=1&pageSize=10",
+					"host": [
+						"{{url}}"
+					],
+					"port": "{{port}}",
+					"path": [
+						"api",
+						"coupons"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "1"
+						},
+						{
+							"key": "pageSize",
+							"value": "10"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Coupon",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-user-id",
+						"value": "1",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"coupon\": {\n        \"code\": \"TEST\",\n        \"status\": \"Available\",\n        \"expirationTimestamp\": \"2026-04-20T12:00:00Z\",\n        \"maxRedemptions\": 5,\n        \"campaignId\": 1\n    },\n    \"campaign\": {\n        \"name\": \"Test Campaing\",\n        \"description\": \"This is a test campaign!\",\n        \"status\": \"Available\",\n        \"startTimestamp\": \"2026-02-20T12:00:00Z\",\n        \"endTimestamp\": \"2026-05-20T12:00:00Z\",\n        \"maxRedemptions\": 10\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}:{{port}}/api/coupons",
+					"host": [
+						"{{url}}"
+					],
+					"port": "{{port}}",
+					"path": [
+						"api",
+						"coupons"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Redeem Coupon",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-user-id",
+						"value": "2",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{url}}:{{port}}/api/coupons/:code/redeem",
+					"host": [
+						"{{url}}"
+					],
+					"port": "{{port}}",
+					"path": [
+						"api",
+						"coupons",
+						":code",
+						"redeem"
+					],
+					"variable": [
+						{
+							"key": "code",
+							"value": "TEST"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
